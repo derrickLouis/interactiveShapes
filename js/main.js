@@ -442,13 +442,14 @@ document.addEventListener('keydown', (e) => {
         }
     }
 
-    // Arrow keys — fine rotation
+    // Arrow keys — fine rotation. preventDefault stops the browser's default
+    // scroll/spatial-navigation behavior from fighting with shape rotation.
     if (currentState === STATES.SHAPE || currentState === STATES.CONTROL) {
         const step = 0.05;
-        if (e.code === 'ArrowLeft')  particles.shapeRotY -= step;
-        if (e.code === 'ArrowRight') particles.shapeRotY += step;
-        if (e.code === 'ArrowUp')    particles.shapeRotX -= step;
-        if (e.code === 'ArrowDown')  particles.shapeRotX += step;
+        if (e.code === 'ArrowLeft')  { e.preventDefault(); particles.shapeRotY -= step; }
+        if (e.code === 'ArrowRight') { e.preventDefault(); particles.shapeRotY += step; }
+        if (e.code === 'ArrowUp')    { e.preventDefault(); particles.shapeRotX -= step; }
+        if (e.code === 'ArrowDown')  { e.preventDefault(); particles.shapeRotX += step; }
     }
 });
 
