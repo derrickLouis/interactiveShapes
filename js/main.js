@@ -410,10 +410,12 @@ function enableMouseFallback() {
         onHandsUpdate({ left: null, right: null });
     });
 
-    // Scroll wheel → scale in mouse mode
+    // Scroll wheel → scale in mouse mode. preventDefault stops the page from
+    // scrolling underneath the canvas while the shape is being scaled.
     document.addEventListener('wheel', (e) => {
         if (!usingMouseFallback) return;
         if (currentState !== STATES.SHAPE && currentState !== STATES.CONTROL) return;
+        e.preventDefault();
         const delta = e.deltaY > 0 ? 0.95 : 1.05;
         particles.shapeScale = Math.max(0.2, Math.min(4.0, particles.shapeScale * delta));
     });
