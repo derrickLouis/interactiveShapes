@@ -105,8 +105,12 @@ function selectShape(shapeName) {
 
 shapeOptions.forEach(option => {
     option.addEventListener('click', function () {
-        shapeOptions.forEach(opt => opt.classList.remove('active'));
+        shapeOptions.forEach(opt => {
+            opt.classList.remove('active');
+            opt.setAttribute('aria-pressed', 'false');
+        });
         this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
         selectShape(this.dataset.shape);
     });
     // Keyboard activation (Enter / Space) — these are divs with role="button".
@@ -173,7 +177,10 @@ fileInput.addEventListener('change', (e) => {
         }
 
         // Deactivate built-in shape buttons (no shape is "selected")
-        shapeOptions.forEach(opt => opt.classList.remove('active'));
+        shapeOptions.forEach(opt => {
+            opt.classList.remove('active');
+            opt.setAttribute('aria-pressed', 'false');
+        });
 
         lastShapeName   = '__image__';
         lastImageSample = result;
